@@ -28,6 +28,7 @@ ALTER TABLE public.vai_platform_completions ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies
 -- Service role has full access
+DROP POLICY IF EXISTS "Service role can manage platform completions" ON public.vai_platform_completions;
 CREATE POLICY "Service role can manage platform completions"
 ON public.vai_platform_completions
 FOR ALL
@@ -36,6 +37,7 @@ USING (true)
 WITH CHECK (true);
 
 -- Allow authenticated reads (for API access)
+DROP POLICY IF EXISTS "Allow authenticated read access" ON public.vai_platform_completions;
 CREATE POLICY "Allow authenticated read access"
 ON public.vai_platform_completions
 FOR SELECT
@@ -43,6 +45,7 @@ TO authenticated
 USING (true);
 
 -- Allow public reads for API access (needed for external platform validation)
+DROP POLICY IF EXISTS "Allow public read access for API" ON public.vai_platform_completions;
 CREATE POLICY "Allow public read access for API"
 ON public.vai_platform_completions
 FOR SELECT

@@ -21,11 +21,13 @@ CREATE INDEX idx_admin_activity_logs_action_type ON public.admin_activity_logs(a
 ALTER TABLE public.admin_activity_logs ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies
+DROP POLICY IF EXISTS "Admins can view all activity logs" ON public.admin_activity_logs;
 CREATE POLICY "Admins can view all activity logs"
 ON public.admin_activity_logs
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Service role can insert activity logs" ON public.admin_activity_logs;
 CREATE POLICY "Service role can insert activity logs"
 ON public.admin_activity_logs
 FOR INSERT

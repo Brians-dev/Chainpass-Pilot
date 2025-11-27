@@ -47,46 +47,57 @@ ALTER TABLE public.payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.legal_agreements ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for public verification flow
+DROP POLICY IF EXISTS "Anyone can create verification records" ON public.verification_records;
 CREATE POLICY "Anyone can create verification records"
 ON public.verification_records FOR INSERT
 WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Anyone can view their own verification records" ON public.verification_records;
 CREATE POLICY "Anyone can view their own verification records"
 ON public.verification_records FOR SELECT
 USING (true);
 
+DROP POLICY IF EXISTS "Anyone can update their own verification records" ON public.verification_records;
 CREATE POLICY "Anyone can update their own verification records"
 ON public.verification_records FOR UPDATE
 USING (true);
 
+DROP POLICY IF EXISTS "Anyone can create V.A.I. assignments" ON public.vai_assignments;
 CREATE POLICY "Anyone can create V.A.I. assignments"
 ON public.vai_assignments FOR INSERT
 WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Anyone can view V.A.I. assignments" ON public.vai_assignments;
 CREATE POLICY "Anyone can view V.A.I. assignments"
 ON public.vai_assignments FOR SELECT
 USING (true);
 
+DROP POLICY IF EXISTS "Anyone can update V.A.I. assignments" ON public.vai_assignments;
 CREATE POLICY "Anyone can update V.A.I. assignments"
 ON public.vai_assignments FOR UPDATE
 USING (true);
 
+DROP POLICY IF EXISTS "Anyone can create payments" ON public.payments;
 CREATE POLICY "Anyone can create payments"
 ON public.payments FOR INSERT
 WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Anyone can view payments" ON public.payments;
 CREATE POLICY "Anyone can view payments"
 ON public.payments FOR SELECT
 USING (true);
 
+DROP POLICY IF EXISTS "Anyone can create legal agreements" ON public.legal_agreements;
 CREATE POLICY "Anyone can create legal agreements"
 ON public.legal_agreements FOR INSERT
 WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Anyone can view legal agreements" ON public.legal_agreements;
 CREATE POLICY "Anyone can view legal agreements"
 ON public.legal_agreements FOR SELECT
 USING (true);
 
+DROP POLICY IF EXISTS "Anyone can update legal agreements" ON public.legal_agreements;
 CREATE POLICY "Anyone can update legal agreements"
 ON public.legal_agreements FOR UPDATE
 USING (true);

@@ -21,6 +21,7 @@ CREATE TABLE public.business_partners (
 ALTER TABLE public.business_partners ENABLE ROW LEVEL SECURITY;
 
 -- Policy: Anyone can submit a registration
+DROP POLICY IF EXISTS "Anyone can insert business partner applications" ON public.business_partners;
 CREATE POLICY "Anyone can insert business partner applications"
 ON public.business_partners
 FOR INSERT
@@ -28,6 +29,7 @@ TO anon, authenticated
 WITH CHECK (true);
 
 -- Policy: Admins can view all registrations
+DROP POLICY IF EXISTS "Admins can view all business partners" ON public.business_partners;
 CREATE POLICY "Admins can view all business partners"
 ON public.business_partners
 FOR SELECT
@@ -35,6 +37,7 @@ TO authenticated
 USING (has_role(auth.uid(), 'admin'::app_role));
 
 -- Policy: Admins can update registrations
+DROP POLICY IF EXISTS "Admins can update business partners" ON public.business_partners;
 CREATE POLICY "Admins can update business partners"
 ON public.business_partners
 FOR UPDATE

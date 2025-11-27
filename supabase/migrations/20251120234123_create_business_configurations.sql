@@ -25,23 +25,26 @@ ALTER TABLE public.business_configurations ENABLE ROW LEVEL SECURITY;
 
 -- Allow authenticated users to read business configs (but not secrets)
 -- We'll use a view or edge function to filter out sensitive fields
+DROP POLICY IF EXISTS "Allow authenticated read access" ON public.business_configurations;
 CREATE POLICY "Allow authenticated read access"
-  ON public.business_configurations
+ON public.business_configurations
   FOR SELECT
   TO authenticated
   USING (is_active = true);
 
 -- Allow public read access for business list (name, id, logo only)
 -- Full configs should be fetched via edge function
+DROP POLICY IF EXISTS "Allow public read for business list" ON public.business_configurations;
 CREATE POLICY "Allow public read for business list"
-  ON public.business_configurations
+ON public.business_configurations
   FOR SELECT
   TO anon
   USING (is_active = true);
 
 -- Only service role can insert/update/delete
+DROP POLICY IF EXISTS "Service role full access" ON public.business_configurations;
 CREATE POLICY "Service role full access"
-  ON public.business_configurations
+ON public.business_configurations
   FOR ALL
   TO service_role
   USING (true)

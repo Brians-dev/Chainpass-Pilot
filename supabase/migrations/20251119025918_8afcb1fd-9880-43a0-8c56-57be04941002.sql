@@ -55,36 +55,42 @@ ALTER TABLE public.coupon_usage ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pricing_config ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for coupons (public read for validation, admin write)
+DROP POLICY IF EXISTS "Anyone can view active coupons" ON public.coupons;
 CREATE POLICY "Anyone can view active coupons"
-  ON public.coupons FOR SELECT
+ON public.coupons FOR SELECT
   USING (is_active = true);
 
+DROP POLICY IF EXISTS "Admins can manage coupons" ON public.coupons;
 CREATE POLICY "Admins can manage coupons"
-  ON public.coupons FOR ALL
+ON public.coupons FOR ALL
   USING (EXISTS (
     SELECT 1 FROM public.user_roles
     WHERE user_id = auth.uid() AND role = 'admin'
   ));
 
 -- RLS Policies for coupon_usage (anyone can insert, admin can view)
+DROP POLICY IF EXISTS "Anyone can record coupon usage" ON public.coupon_usage;
 CREATE POLICY "Anyone can record coupon usage"
-  ON public.coupon_usage FOR INSERT
+ON public.coupon_usage FOR INSERT
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Admins can view coupon usage" ON public.coupon_usage;
 CREATE POLICY "Admins can view coupon usage"
-  ON public.coupon_usage FOR SELECT
+ON public.coupon_usage FOR SELECT
   USING (EXISTS (
     SELECT 1 FROM public.user_roles
     WHERE user_id = auth.uid() AND role = 'admin'
   ));
 
 -- RLS Policies for pricing_config (public read, admin write)
+DROP POLICY IF EXISTS "Anyone can view active pricing" ON public.pricing_config;
 CREATE POLICY "Anyone can view active pricing"
-  ON public.pricing_config FOR SELECT
+ON public.pricing_config FOR SELECT
   USING (is_active = true);
 
+DROP POLICY IF EXISTS "Admins can manage pricing" ON public.pricing_config;
 CREATE POLICY "Admins can manage pricing"
-  ON public.pricing_config FOR ALL
+ON public.pricing_config FOR ALL
   USING (EXISTS (
     SELECT 1 FROM public.user_roles
     WHERE user_id = auth.uid() AND role = 'admin'

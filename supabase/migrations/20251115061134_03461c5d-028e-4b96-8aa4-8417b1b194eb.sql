@@ -43,27 +43,32 @@ ALTER TABLE public.email_digest_recipients ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.email_digest_history ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for settings
+DROP POLICY IF EXISTS "Admins can view digest settings" ON public.email_digest_settings;
 CREATE POLICY "Admins can view digest settings"
 ON public.email_digest_settings
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Admins can update digest settings" ON public.email_digest_settings;
 CREATE POLICY "Admins can update digest settings"
 ON public.email_digest_settings
 FOR UPDATE
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Admins can insert digest settings" ON public.email_digest_settings;
 CREATE POLICY "Admins can insert digest settings"
 ON public.email_digest_settings
 FOR INSERT
 WITH CHECK (public.has_role(auth.uid(), 'admin'));
 
 -- RLS Policies for recipients
+DROP POLICY IF EXISTS "Admins can view digest recipients" ON public.email_digest_recipients;
 CREATE POLICY "Admins can view digest recipients"
 ON public.email_digest_recipients
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Admins can manage digest recipients" ON public.email_digest_recipients;
 CREATE POLICY "Admins can manage digest recipients"
 ON public.email_digest_recipients
 FOR ALL
@@ -71,11 +76,13 @@ USING (public.has_role(auth.uid(), 'admin'))
 WITH CHECK (public.has_role(auth.uid(), 'admin'));
 
 -- RLS Policies for history
+DROP POLICY IF EXISTS "Admins can view digest history" ON public.email_digest_history;
 CREATE POLICY "Admins can view digest history"
 ON public.email_digest_history
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Service role can manage digest history" ON public.email_digest_history;
 CREATE POLICY "Service role can manage digest history"
 ON public.email_digest_history
 FOR ALL

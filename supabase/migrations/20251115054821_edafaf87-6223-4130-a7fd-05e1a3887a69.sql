@@ -34,27 +34,32 @@ ALTER TABLE public.retention_policies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.archived_activity_logs ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for retention_policies
+DROP POLICY IF EXISTS "Admins can view retention policies" ON public.retention_policies;
 CREATE POLICY "Admins can view retention policies"
 ON public.retention_policies
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Admins can update retention policies" ON public.retention_policies;
 CREATE POLICY "Admins can update retention policies"
 ON public.retention_policies
 FOR UPDATE
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Admins can insert retention policies" ON public.retention_policies;
 CREATE POLICY "Admins can insert retention policies"
 ON public.retention_policies
 FOR INSERT
 WITH CHECK (public.has_role(auth.uid(), 'admin'));
 
 -- RLS Policies for archived_activity_logs
+DROP POLICY IF EXISTS "Admins can view archived logs" ON public.archived_activity_logs;
 CREATE POLICY "Admins can view archived logs"
 ON public.archived_activity_logs
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Service role can manage archived logs" ON public.archived_activity_logs;
 CREATE POLICY "Service role can manage archived logs"
 ON public.archived_activity_logs
 FOR ALL

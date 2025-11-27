@@ -86,59 +86,72 @@ ALTER TABLE public.webhook_replay_history ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_preferences ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for sandbox_test_scenarios
+DROP POLICY IF EXISTS "Users can view their own test scenarios" ON public.sandbox_test_scenarios;
 CREATE POLICY "Users can view their own test scenarios"
-  ON public.sandbox_test_scenarios FOR SELECT
+ON public.sandbox_test_scenarios FOR SELECT
   USING (auth.uid() = user_id OR is_public = true);
 
+DROP POLICY IF EXISTS "Users can create their own test scenarios" ON public.sandbox_test_scenarios;
 CREATE POLICY "Users can create their own test scenarios"
-  ON public.sandbox_test_scenarios FOR INSERT
+ON public.sandbox_test_scenarios FOR INSERT
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own test scenarios" ON public.sandbox_test_scenarios;
 CREATE POLICY "Users can update their own test scenarios"
-  ON public.sandbox_test_scenarios FOR UPDATE
+ON public.sandbox_test_scenarios FOR UPDATE
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can delete their own test scenarios" ON public.sandbox_test_scenarios;
 CREATE POLICY "Users can delete their own test scenarios"
-  ON public.sandbox_test_scenarios FOR DELETE
+ON public.sandbox_test_scenarios FOR DELETE
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Admins can view all test scenarios" ON public.sandbox_test_scenarios;
 CREATE POLICY "Admins can view all test scenarios"
-  ON public.sandbox_test_scenarios FOR SELECT
+ON public.sandbox_test_scenarios FOR SELECT
   USING (has_role(auth.uid(), 'admin'::app_role));
 
 -- RLS Policies for error_logs
+DROP POLICY IF EXISTS "Admins can view all error logs" ON public.error_logs;
 CREATE POLICY "Admins can view all error logs"
-  ON public.error_logs FOR SELECT
+ON public.error_logs FOR SELECT
   USING (has_role(auth.uid(), 'admin'::app_role));
 
+DROP POLICY IF EXISTS "Service role can insert error logs" ON public.error_logs;
 CREATE POLICY "Service role can insert error logs"
-  ON public.error_logs FOR INSERT
+ON public.error_logs FOR INSERT
   WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Admins can update error logs" ON public.error_logs;
 CREATE POLICY "Admins can update error logs"
-  ON public.error_logs FOR UPDATE
+ON public.error_logs FOR UPDATE
   USING (has_role(auth.uid(), 'admin'::app_role));
 
 -- RLS Policies for email_notifications
+DROP POLICY IF EXISTS "Admins can view all email notifications" ON public.email_notifications;
 CREATE POLICY "Admins can view all email notifications"
-  ON public.email_notifications FOR SELECT
+ON public.email_notifications FOR SELECT
   USING (has_role(auth.uid(), 'admin'::app_role));
 
+DROP POLICY IF EXISTS "Users can view their own email notifications" ON public.email_notifications;
 CREATE POLICY "Users can view their own email notifications"
-  ON public.email_notifications FOR SELECT
+ON public.email_notifications FOR SELECT
   USING (auth.uid() = recipient_user_id);
 
+DROP POLICY IF EXISTS "Service role can manage email notifications" ON public.email_notifications;
 CREATE POLICY "Service role can manage email notifications"
-  ON public.email_notifications FOR ALL
+ON public.email_notifications FOR ALL
   USING (true) WITH CHECK (true);
 
 -- RLS Policies for webhook_replay_history
+DROP POLICY IF EXISTS "Admins can view webhook replay history" ON public.webhook_replay_history;
 CREATE POLICY "Admins can view webhook replay history"
-  ON public.webhook_replay_history FOR SELECT
+ON public.webhook_replay_history FOR SELECT
   USING (has_role(auth.uid(), 'admin'::app_role));
 
+DROP POLICY IF EXISTS "Business partners can view their webhook replays" ON public.webhook_replay_history;
 CREATE POLICY "Business partners can view their webhook replays"
-  ON public.webhook_replay_history FOR SELECT
+ON public.webhook_replay_history FOR SELECT
   USING (
     EXISTS (
       SELECT 1 FROM business_partners
@@ -146,21 +159,25 @@ CREATE POLICY "Business partners can view their webhook replays"
     )
   );
 
+DROP POLICY IF EXISTS "Service role can manage webhook replay history" ON public.webhook_replay_history;
 CREATE POLICY "Service role can manage webhook replay history"
-  ON public.webhook_replay_history FOR ALL
+ON public.webhook_replay_history FOR ALL
   USING (true) WITH CHECK (true);
 
 -- RLS Policies for user_preferences
+DROP POLICY IF EXISTS "Users can view their own preferences" ON public.user_preferences;
 CREATE POLICY "Users can view their own preferences"
-  ON public.user_preferences FOR SELECT
+ON public.user_preferences FOR SELECT
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can insert their own preferences" ON public.user_preferences;
 CREATE POLICY "Users can insert their own preferences"
-  ON public.user_preferences FOR INSERT
+ON public.user_preferences FOR INSERT
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users can update their own preferences" ON public.user_preferences;
 CREATE POLICY "Users can update their own preferences"
-  ON public.user_preferences FOR UPDATE
+ON public.user_preferences FOR UPDATE
   USING (auth.uid() = user_id);
 
 -- Create indexes for better performance

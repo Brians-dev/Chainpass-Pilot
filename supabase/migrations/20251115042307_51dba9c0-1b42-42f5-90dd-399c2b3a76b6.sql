@@ -21,6 +21,7 @@ CREATE INDEX idx_vairify_webhooks_event_type ON public.vairify_webhook_events(ev
 ALTER TABLE public.vairify_webhook_events ENABLE ROW LEVEL SECURITY;
 
 -- Only system can insert webhook events (this will be done via edge function with service role)
+DROP POLICY IF EXISTS "Service role can insert webhook events" ON public.vairify_webhook_events;
 CREATE POLICY "Service role can insert webhook events"
 ON public.vairify_webhook_events
 FOR INSERT
@@ -28,6 +29,7 @@ TO service_role
 WITH CHECK (true);
 
 -- Only system can update webhook events
+DROP POLICY IF EXISTS "Service role can update webhook events" ON public.vairify_webhook_events;
 CREATE POLICY "Service role can update webhook events"
 ON public.vairify_webhook_events
 FOR UPDATE
@@ -35,6 +37,7 @@ TO service_role
 USING (true);
 
 -- Allow viewing webhook events (for debugging/admin purposes later)
+DROP POLICY IF EXISTS "Service role can view webhook events" ON public.vairify_webhook_events;
 CREATE POLICY "Service role can view webhook events"
 ON public.vairify_webhook_events
 FOR SELECT
@@ -60,6 +63,7 @@ CREATE INDEX idx_vai_status_webhook ON public.vai_status_updates(webhook_event_i
 ALTER TABLE public.vai_status_updates ENABLE ROW LEVEL SECURITY;
 
 -- Service role can manage status updates
+DROP POLICY IF EXISTS "Service role can manage status updates" ON public.vai_status_updates;
 CREATE POLICY "Service role can manage status updates"
 ON public.vai_status_updates
 FOR ALL

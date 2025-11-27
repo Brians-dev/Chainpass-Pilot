@@ -19,6 +19,7 @@ CREATE INDEX idx_webhook_test_history_created_at ON webhook_test_history(created
 ALTER TABLE webhook_test_history ENABLE ROW LEVEL SECURITY;
 
 -- Business partners can view their own test history
+DROP POLICY IF EXISTS "Business partners can view their own test history" ON webhook_test_history;
 CREATE POLICY "Business partners can view their own test history"
 ON webhook_test_history
 FOR SELECT
@@ -29,12 +30,14 @@ USING (
 );
 
 -- Service role can insert test history
+DROP POLICY IF EXISTS "Service role can insert test history" ON webhook_test_history;
 CREATE POLICY "Service role can insert test history"
 ON webhook_test_history
 FOR INSERT
 WITH CHECK (true);
 
 -- Admins can view all test history
+DROP POLICY IF EXISTS "Admins can view all test history" ON webhook_test_history;
 CREATE POLICY "Admins can view all test history"
 ON webhook_test_history
 FOR SELECT

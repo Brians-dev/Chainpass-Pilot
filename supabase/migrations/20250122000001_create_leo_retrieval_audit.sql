@@ -17,8 +17,9 @@ CREATE INDEX IF NOT EXISTS idx_leo_retrieval_created_at ON public.leo_retrieval_
 ALTER TABLE public.leo_retrieval_audit ENABLE ROW LEVEL SECURITY;
 
 -- Service role access only (no public access)
+DROP POLICY IF EXISTS "Service role can manage leo_retrieval_audit" ON public.leo_retrieval_audit;
 CREATE POLICY "Service role can manage leo_retrieval_audit"
-  ON public.leo_retrieval_audit
+ON public.leo_retrieval_audit
   FOR ALL
   TO service_role
   USING (true)

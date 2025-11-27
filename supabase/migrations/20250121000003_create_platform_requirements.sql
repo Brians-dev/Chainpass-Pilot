@@ -21,6 +21,7 @@ ALTER TABLE public.platform_requirements ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies
 -- Service role has full access
+DROP POLICY IF EXISTS "Service role can manage platform requirements" ON public.platform_requirements;
 CREATE POLICY "Service role can manage platform requirements"
 ON public.platform_requirements
 FOR ALL
@@ -29,6 +30,7 @@ USING (true)
 WITH CHECK (true);
 
 -- Allow public reads (needed for API access)
+DROP POLICY IF EXISTS "Allow public read access" ON public.platform_requirements;
 CREATE POLICY "Allow public read access"
 ON public.platform_requirements
 FOR SELECT

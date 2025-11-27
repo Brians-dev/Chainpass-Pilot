@@ -28,6 +28,7 @@ CREATE INDEX idx_webhook_queue_partner ON public.webhook_delivery_queue(business
 ALTER TABLE public.webhook_delivery_queue ENABLE ROW LEVEL SECURITY;
 
 -- Admin can view all webhook deliveries
+DROP POLICY IF EXISTS "Admins can view all webhook deliveries" ON public.webhook_delivery_queue;
 CREATE POLICY "Admins can view all webhook deliveries"
 ON public.webhook_delivery_queue
 FOR SELECT
@@ -40,6 +41,7 @@ USING (
 );
 
 -- Business partners can view their own webhook deliveries
+DROP POLICY IF EXISTS "Business partners can view their own webhook deliveries" ON public.webhook_delivery_queue;
 CREATE POLICY "Business partners can view their own webhook deliveries"
 ON public.webhook_delivery_queue
 FOR SELECT

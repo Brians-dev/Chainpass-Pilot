@@ -30,16 +30,19 @@ AS $$
 $$;
 
 -- RLS policies for user_roles
+DROP POLICY IF EXISTS "Users can view their own roles" ON public.user_roles;
 CREATE POLICY "Users can view their own roles"
 ON public.user_roles
 FOR SELECT
 USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Admins can view all roles" ON public.user_roles;
 CREATE POLICY "Admins can view all roles"
 ON public.user_roles
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Admins can manage roles" ON public.user_roles;
 CREATE POLICY "Admins can manage roles"
 ON public.user_roles
 FOR ALL
@@ -47,12 +50,14 @@ USING (public.has_role(auth.uid(), 'admin'))
 WITH CHECK (public.has_role(auth.uid(), 'admin'));
 
 -- Update webhook events policies for admin access
+DROP POLICY IF EXISTS "Admins can view webhook events" ON public.vairify_webhook_events;
 CREATE POLICY "Admins can view webhook events"
 ON public.vairify_webhook_events
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
 -- Update status updates policies for admin access
+DROP POLICY IF EXISTS "Admins can view status updates" ON public.vai_status_updates;
 CREATE POLICY "Admins can view status updates"
 ON public.vai_status_updates
 FOR SELECT

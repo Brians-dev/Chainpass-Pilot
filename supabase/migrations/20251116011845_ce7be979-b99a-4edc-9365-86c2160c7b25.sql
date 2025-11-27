@@ -22,6 +22,7 @@ CREATE INDEX idx_api_usage_logs_created_at ON api_usage_logs(created_at);
 ALTER TABLE api_usage_logs ENABLE ROW LEVEL SECURITY;
 
 -- Business partners can view their own usage logs
+DROP POLICY IF EXISTS "Business partners can view their own usage logs" ON api_usage_logs;
 CREATE POLICY "Business partners can view their own usage logs"
 ON api_usage_logs
 FOR SELECT
@@ -32,23 +33,27 @@ USING (
 );
 
 -- Admins can view all usage logs
+DROP POLICY IF EXISTS "Admins can view all usage logs" ON api_usage_logs;
 CREATE POLICY "Admins can view all usage logs"
 ON api_usage_logs
 FOR SELECT
 USING (has_role(auth.uid(), 'admin'));
 
 -- Service role can insert usage logs
+DROP POLICY IF EXISTS "Service role can insert usage logs" ON api_usage_logs;
 CREATE POLICY "Service role can insert usage logs"
 ON api_usage_logs
 FOR INSERT
 WITH CHECK (true);
 
 -- Update RLS policies for business_partners to allow partners to view/update their own data
+DROP POLICY IF EXISTS "Business partners can view their own data" ON business_partners;
 CREATE POLICY "Business partners can view their own data"
 ON business_partners
 FOR SELECT
 USING (user_id = auth.uid());
 
+DROP POLICY IF EXISTS "Business partners can update their own data" ON business_partners;
 CREATE POLICY "Business partners can update their own data"
 ON business_partners
 FOR UPDATE

@@ -39,6 +39,7 @@ ALTER TABLE public.platform_compliance ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.compliance_check_audit ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for platform_compliance
+DROP POLICY IF EXISTS "Service role can manage platform compliance" ON public.platform_compliance;
 CREATE POLICY "Service role can manage platform compliance"
 ON public.platform_compliance
 FOR ALL
@@ -47,6 +48,7 @@ USING (true)
 WITH CHECK (true);
 
 -- Allow authenticated reads (for API access)
+DROP POLICY IF EXISTS "Allow authenticated read access" ON public.platform_compliance;
 CREATE POLICY "Allow authenticated read access"
 ON public.platform_compliance
 FOR SELECT
@@ -54,6 +56,7 @@ TO authenticated
 USING (true);
 
 -- RLS Policies for compliance_check_audit (service role only)
+DROP POLICY IF EXISTS "Service role can manage audit logs" ON public.compliance_check_audit;
 CREATE POLICY "Service role can manage audit logs"
 ON public.compliance_check_audit
 FOR ALL

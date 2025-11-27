@@ -42,6 +42,7 @@ ALTER TABLE public.alert_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.alert_history ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for alert settings
+DROP POLICY IF EXISTS "Admins can manage alert settings" ON public.alert_settings;
 CREATE POLICY "Admins can manage alert settings"
 ON public.alert_settings
 FOR ALL
@@ -49,11 +50,13 @@ USING (public.has_role(auth.uid(), 'admin'))
 WITH CHECK (public.has_role(auth.uid(), 'admin'));
 
 -- RLS Policies for alert history
+DROP POLICY IF EXISTS "Admins can view alert history" ON public.alert_history;
 CREATE POLICY "Admins can view alert history"
 ON public.alert_history
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Service role can manage alert history" ON public.alert_history;
 CREATE POLICY "Service role can manage alert history"
 ON public.alert_history
 FOR ALL

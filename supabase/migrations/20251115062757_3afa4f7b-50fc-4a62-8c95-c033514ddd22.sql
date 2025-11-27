@@ -52,11 +52,13 @@ ALTER TABLE public.admin_badges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_earned_badges ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for performance scores
+DROP POLICY IF EXISTS "Admins can view all performance scores" ON public.admin_performance_scores;
 CREATE POLICY "Admins can view all performance scores"
 ON public.admin_performance_scores
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Service role can manage performance scores" ON public.admin_performance_scores;
 CREATE POLICY "Service role can manage performance scores"
 ON public.admin_performance_scores
 FOR ALL
@@ -64,11 +66,13 @@ USING (true)
 WITH CHECK (true);
 
 -- RLS Policies for badges
+DROP POLICY IF EXISTS "Admins can view badges" ON public.admin_badges;
 CREATE POLICY "Admins can view badges"
 ON public.admin_badges
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Service role can manage badges" ON public.admin_badges;
 CREATE POLICY "Service role can manage badges"
 ON public.admin_badges
 FOR ALL
@@ -76,11 +80,13 @@ USING (true)
 WITH CHECK (true);
 
 -- RLS Policies for earned badges
+DROP POLICY IF EXISTS "Admins can view all earned badges" ON public.admin_earned_badges;
 CREATE POLICY "Admins can view all earned badges"
 ON public.admin_earned_badges
 FOR SELECT
 USING (public.has_role(auth.uid(), 'admin'));
 
+DROP POLICY IF EXISTS "Service role can manage earned badges" ON public.admin_earned_badges;
 CREATE POLICY "Service role can manage earned badges"
 ON public.admin_earned_badges
 FOR ALL
